@@ -1,16 +1,36 @@
-# Spotify Listening Analyzer
+# 🎧 Spotify Listening Analyzer
 
-Analyse meines kompletten Spotify-Hörverlaufs (2022–2026, 183.000+ Streams) mit **Python, SQL und Machine Learning**.
+An end-to-end data project analyzing my complete Spotify listening history
+(**183,000+ streams, 4,400+ hours, 2022–2026**) with Python, SQL and Machine Learning.
 
-## Status
-- [x] Daten laden & bereinigen → SQLite (`src/load_data.py`)
-- [x] SQL-Analysen (`sql/queries.sql`)
-- [ ] Diagramme
-- [ ] ML: Skip-Vorhersage
-- [ ] Streamlit-App
+## Questions this project answers
+- Who are my top artists and songs – overall and per year?
+- When do I listen to music (time of day, weekday)?
+- Which artists do I skip the most?
+- **Can a machine learning model predict whether I will skip a song?**
 
-## Selbst ausprobieren
-1. Eigene Daten bei Spotify anfordern (Konto → Datenschutz → „Erweiterter Streamingverlauf“)
-2. JSON-Dateien nach `data/raw/` kopieren
-3. `pip install -r requirements.txt`
-4. `python src/load_data.py`
+## Tech stack
+| Area | Tools |
+|------|-------|
+| Data processing | Python, pandas |
+| Database | SQLite, SQL (CTEs, window functions) |
+| Visualization | matplotlib |
+| Machine learning | scikit-learn |
+| App | Streamlit |
+
+## Project status
+- [x] Load & clean raw JSON data into SQLite (`src/load_data.py`)
+- [x] SQL analysis (`sql/queries.sql`)
+- [ ] Visualizations
+- [ ] Skip prediction model
+- [ ] Interactive Streamlit dashboard
+
+## Run it with your own data
+1. Request your data from Spotify: *Account → Privacy → Extended streaming history*
+2. Copy the `Streaming_History_Audio_*.json` files into `data/raw/`
+3. Install dependencies: `pip install -r requirements.txt`
+4. Build the database: `python src/load_data.py`
+
+## Privacy
+Raw Spotify exports contain personal data such as IP addresses.
+The `data/` folder is excluded via `.gitignore`, and IP addresses are dropped during cleaning.
