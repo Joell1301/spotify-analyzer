@@ -1,0 +1,4 @@
+# Deine persönlichen Spotify-Daten NIEMALS hochladen
+data/
+__pycache__/
+.venv/
