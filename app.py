@@ -75,7 +75,10 @@ with left:
     n = st.slider("How many?", 5, 30, 10)
     top_artists = (df.groupby("artist")["ms_played"].sum() / 3_600_000) \
         .sort_values(ascending=False).head(n).rename("Hours")
-    st.bar_chart(top_artists, horizontal=True)
+    try:
+        st.bar_chart(top_artists, horizontal=True)
+    except TypeError:  # ältere Streamlit-Versionen kennen "horizontal" noch nicht
+        st.bar_chart(top_artists)
 
 with right:
     st.subheader("Top songs")
@@ -83,7 +86,7 @@ with right:
     top_songs = plays.groupby(["track", "artist"]).size() \
         .sort_values(ascending=False).head(n).rename("Plays").reset_index()
     top_songs.index = range(1, len(top_songs) + 1)
-    st.dataframe(top_songs, width="stretch")
+    st.dataframe(top_songs)
 
 # ---------- Verlauf ----------
 st.subheader("Listening time per month")
@@ -96,8 +99,7 @@ heat = df.pivot_table(index="weekday", columns="hour", values="ms_played",
                       aggfunc="sum", fill_value=0) / 3_600_000
 heat = heat.reindex(index=range(7), columns=range(24), fill_value=0)
 heat.index = WEEKDAYS
-st.dataframe(heat.style.background_gradient(cmap="Blues").format("{:.0f}"),
-             width="stretch")
+st.dataframe(heat.style.background_gradient(cmap="Blues").format("{:.0f}"))
 st.caption("Hours per weekday (rows) and hour of day (columns), Vienna time.")
 
 # ---------- Künstler im Detail ----------
