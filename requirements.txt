@@ -1,4 +1,4 @@
 pandas
 scikit-learn
 matplotlib
-streamlit
+streamlit>=1.46
